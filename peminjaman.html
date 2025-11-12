@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilih Kategori Barang</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="peminjaman.css">
+</head>
+<style>
+  ::-webkit-scrollbar{
+    display: none;
+  }
+</style>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-logo">
+        <img src="logo.png" alt="Logo SMKN 1 Cibinong" class="logo" />
+        <div class="nav-title">
+          <h1>SMKN 1 Cibinong</h1>
+          <p>Inventaris Sarpras</p>
+        </div>
+      </div>
+
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html">Beranda</a>
+        <a href="peminjaman.html">Peminjaman</a>
+        <a href="pengembalian.html">Pengembalian</a>
+        <a href="login.html">Login</a>
+      </div>
+
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- SIDEBAR MOBILE -->
+    <div class="sidebar" id="sidebar">
+      <a href="index.html">Beranda</a>
+      <a href="peminjaman.html">Peminjaman</a>
+      <a href="pengembalian.html">Pengembalian</a>
+      <a href="login.html">Login</a>
+    </div>
+  <div class="container">
+    <h1>Pilih Kategori Barang</h1><br><br>
+    <div class="grid" id="kategoriGrid"></div>
+  </div>
+<script src="script.js"></script>
+  <script>
+    const kategoriList = [
+      { id: 1, name: "Elektronik", desc: "Barang-barang seperti proyektor, mic, dan laptop.", image: "elektronik.png" },
+      { id: 2, name: "Kesenian", desc: "Alat untuk menggambar dan melukis.", image: "kesenian.png" },
+      { id: 3, name: "Olahraga", desc: "Peralatan olahraga sekolah.", image: "olahraga.png" },
+      { id: 4, name: "Aula", desc: "Tempat kegiatan sekolah (Aula 1 dan Aula 2).", image: "aula.png" },
+      { id: 5, name: "Kelas Teori", desc: "Ruangan teori 1-26.", image: "kelas.png" },
+      { id: 6, name: "Lab", desc: "Lab Bahasa, Kimia, dan Fisika.", image: "lab.png" },
+      { id: 7, name: "Lapangan", desc: "Lapangan utama, atas, dan voli.", image: "lapangan.png" },
+    ];
+
+    const grid = document.getElementById("kategoriGrid");
+
+    kategoriList.forEach(kategori => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${kategori.image}" alt="${kategori.name}">
+        <div class="overlay">
+          <h2>${kategori.name}</h2>
+          <p>${kategori.desc}</p>
+          <button class="pinjamBtn">Pinjam</button>
+        </div>
+      `;
+      card.querySelector(".pinjamBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        sessionStorage.setItem("kategoriDipilih", kategori.name);
+        window.location.href = "form.html";
+      });
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

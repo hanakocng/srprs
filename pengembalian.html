@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengembalian Barang</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+
+.container {
+  max-width: 100%;
+  margin-top: 80px;
+  padding: 1rem 2rem;
+}
+::-webkit-scrollbar{
+  display: none;
+}
+.container.h1 {
+  text-align: center;
+  color: #1d4ed8;
+  margin-bottom: 1.5rem;
+}
+
+/* Form NIS */
+form {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+form input[type="text"] {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  outline: none;
+  font-size: 1rem;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+form input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+}
+
+form button {
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.6rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+form button:hover {
+  background: #1e40af;
+}
+
+/* Error & Info Messages */
+.errorMsg {
+  color: #dc2626;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.infoMsg {
+  color: #374151;
+  text-align: center;
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 0.5rem;
+}
+
+/* Barang Dipinjam */
+.barangRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr 3fr;
+  align-items: center;
+  gap: 0.5rem;
+  background: white;
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.barangRow .btnGroup button {
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.5rem;
+  border: none;
+  color: white;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.yellowBtn { background: #facc15; }
+.yellowBtn:hover { background: #eab308; }
+
+.blueBtn { background: #2563eb; }
+.blueBtn:hover { background: #1e40af; }
+
+.greenBtn { background: #16a34a; }
+.greenBtn:hover { background: #15803d; }
+
+/* Langkah-langkah Pengembalian */
+.steps {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.steps h2 {
+  color: #1d4ed8;
+  margin-bottom: 0.8rem;
+}
+
+.steps ol {
+  padding-left: 1.5rem;
+  color: #374151;
+}
+
+.steps ol li {
+  margin-bottom: 0.4rem;
+}
+
+/* Responsif */
+@media (max-width: 640px) {
+  .barangRow {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .barangRow .btnGroup {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-start;
+  }
+}
+
+</style>
+<body>
+      <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-logo">
+        <img src="logo.png" alt="Logo SMKN 1 Cibinong" class="logo" />
+        <div class="nav-title">
+          <h1>SMKN 1 Cibinong</h1>
+          <p>Inventaris Sarpras</p>
+        </div>
+      </div>
+
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html">Beranda</a>
+        <a href="peminjaman.html">Peminjaman</a>
+        <a href="pengembalian.html">Pengembalian</a>
+        <a href="login.html">Login</a>
+      </div>
+
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- SIDEBAR MOBILE -->
+    <div class="sidebar" id="sidebar">
+      <a href="index.html">Beranda</a>
+      <a href="peminjaman.html">Peminjaman</a>
+      <a href="pengembalian.html">Pengembalian</a>
+      <a href="login.html">Login</a>
+    </div>
+  <div class="container">
+    <h1>Form Pengembalian Barang / Fasilitas</h1>
+
+    <!-- Form NIS -->
+    <form id="nisForm">
+      <label for="nis">Masukkan NIS</label>
+      <input type="text" id="nis" placeholder="Contoh: 12345" required>
+      <button type="submit">Submit</button>
+    </form>
+
+    <!-- Pesan NIS invalid -->
+    <p id="nisError" class="errorMsg"></p>
+
+    <!-- Barang Dipinjam -->
+    <div id="barangList"></div>
+
+    <!-- Langkah-langkah Pengembalian -->
+    <div class="steps">
+      <h2>Langkah-langkah Pengembalian</h2>
+      <ol>
+        <li>Buka halaman pengembalian di sistem Sarpras.</li>
+        <li>Masukkan NIS kamu dan klik <strong>Submit</strong>.</li>
+        <li>Jika ada barang yang dipinjam, klik tombol <strong>Kembalikan</strong>.</li>
+        <li>Barang akan masuk ke status <strong>Menunggu Konfirmasi Guru</strong>.</li>
+        <li>Guru mengonfirmasi pengembalian, lalu status menjadi <strong>Menunggu Konfirmasi Sarpras</strong>.</li>
+        <li>Petugas Sarpras mengonfirmasi, dan barang berubah menjadi <strong>Dikembalikan</strong>.</li>
+        <li>Barang yang sudah dikembalikan akan hilang dari daftar.</li>
+        <li>Jika tidak ada barang yang dipinjam, muncul tulisan <strong>Tidak ada barang yang sedang dipinjam</strong>.</li>
+      </ol>
+    </div>
+  </div>
+<script src="script.js"></script>
+  <script>
+    const dummyData = {
+      "12345": [
+        { id: 1, nama: "Laptop", jumlah: 1, status: "Dipinjam" },
+        { id: 2, nama: "Proyektor", jumlah: 1, status: "Dipinjam" },
+      ],
+      "67890": [
+        { id: 3, nama: "Bola Voli", jumlah: 2, status: "Dipinjam" },
+      ],
+    };
+
+    let barangDipinjam = [];
+    const nisForm = document.getElementById("nisForm");
+    const nisInput = document.getElementById("nis");
+    const barangListDiv = document.getElementById("barangList");
+    const nisError = document.getElementById("nisError");
+
+    function renderBarang() {
+      barangListDiv.innerHTML = "";
+      if (barangDipinjam.length === 0) {
+        barangListDiv.innerHTML = '<p class="infoMsg">Tidak ada barang yang sedang dipinjam.</p>';
+        return;
+      }
+
+      barangDipinjam.forEach(b => {
+        const div = document.createElement("div");
+        div.className = "barangRow";
+        div.innerHTML = `
+          <span class="nama">${b.nama}</span>
+          <span class="jumlah">${b.jumlah}</span>
+          <span class="status">${b.status === "Dipinjam" ? "Dipinjam" : b.status === "Menunggu Konfirmasi Guru" ? "Menunggu Guru" : "Menunggu Sarpras"}</span>
+          <div class="btnGroup">
+            ${b.status === "Dipinjam" ? `<button class="yellowBtn" data-id="${b.id}">Kembalikan</button>` : ""}
+            ${b.status === "Menunggu Konfirmasi Guru" ? `<button class="blueBtn" data-id="${b.id}">Konfirmasi Guru</button>` : ""}
+            ${b.status === "Menunggu Konfirmasi Sarpras" ? `<button class="greenBtn" data-id="${b.id}">Konfirmasi Sarpras</button>` : ""}
+          </div>
+        `;
+        barangListDiv.appendChild(div);
+      });
+
+      // Event button
+      barangListDiv.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = parseInt(btn.dataset.id);
+          updateStatus(id);
+        });
+      });
+    }
+
+    function updateStatus(id) {
+      barangDipinjam = barangDipinjam.map(b => {
+        if (b.id === id) {
+          if (b.status === "Dipinjam") return {...b, status: "Menunggu Konfirmasi Guru"};
+          if (b.status === "Menunggu Konfirmasi Guru") return {...b, status: "Menunggu Konfirmasi Sarpras"};
+          if (b.status === "Menunggu Konfirmasi Sarpras") return {...b, status: "Dikembalikan"};
+        }
+        return b;
+      }).filter(b => b.status !== "Dikembalikan");
+      renderBarang();
+    }
+
+    nisForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nis = nisInput.value.trim();
+      if (dummyData[nis]) {
+        barangDipinjam = [...dummyData[nis]];
+        nisError.textContent = "";
+      } else {
+        barangDipinjam = [];
+        nisError.textContent = "NIS tidak ditemukan!";
+      }
+      renderBarang();
+    });
+  </script>
+</body>
+</html>

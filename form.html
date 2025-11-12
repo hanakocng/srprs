@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Peminjaman</title>
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+  <style>
+    body { font-family: Arial; background: #f2f2f2; margin: 0; padding: 0; }
+    .container {
+      max-width: 700px; margin: 40px auto; background: #fff;
+      padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h1, h2 { text-align: center; color: #2E3192; }
+    form { display: flex; flex-direction: column; gap: 20px; }
+    label { font-weight: bold; display: block; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px;
+      font-size: 16px; box-sizing: border-box;
+    }
+    textarea { resize: vertical; min-height: 80px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    button {
+      background: #2E3192; color: #fff; padding: 12px 15px; border: none;
+      border-radius: 8px; cursor: pointer; font-size: 16px; width: 100%;
+      transition: background 0.3s;
+    }
+    button:hover { background: #1b1a72; }
+    #backBtn { background: #777; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button id="backBtn">&larr; Kembali</button>
+    <h1 id="formTitle">Formulir Peminjaman</h1>
+
+    <form id="formPeminjaman">
+      <div class="grid">
+        <div>
+          <label for="nisPeminjam">NIS Peminjam</label>
+          <input type="text" id="nisPeminjam" placeholder="NIS Peminjam" required>
+        </div>
+        <div>
+          <label for="namaPeminjam">Nama Peminjam</label>
+          <input type="text" id="namaPeminjam" placeholder="Nama Peminjam" required>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="noTelepon">Nomor Telepon</label>
+          <input type="tel" id="noTelepon" placeholder="Nomor Telepon" required>
+        </div>
+        <div>
+          <label for="namaKelas">Kelas</label>
+          <select id="namaKelas" required>
+            <option value="">Pilih Kelas</option>
+            <optgroup label="RPL">
+              <option>10 RPL 1</option><option>10 RPL 2</option>
+              <option>11 RPL 1</option><option>11 RPL 2</option>
+              <option>12 RPL 1</option><option>12 RPL 2</option>
+            </optgroup>
+            <optgroup label="SIJA">
+              <option>10 SIJA 1</option><option>10 SIJA 2</option>
+              <option>11 SIJA 1</option><option>11 SIJA 2</option>
+              <option>12 SIJA 1</option><option>12 SIJA 2</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="mataPelajaran">Mata Pelajaran</label>
+          <input type="text" id="mataPelajaran" placeholder="Mata Pelajaran" required>
+        </div>
+        <div>
+          <label for="guru">Guru Penanggung Jawab:</label>
+          <select id="guru" name="guru" style="width:100%"></select>
+        </div>
+      </div>
+
+      <div>
+        <label for="ruangan">Ruangan Tujuan</label>
+        <input type="text" id="ruangan" placeholder="Ruangan Tujuan" required>
+      </div>
+
+      <div>
+        <label for="tujuan">Tujuan Peminjaman</label>
+        <textarea id="tujuan" placeholder="Tujuan Peminjaman" required></textarea>
+      </div>
+
+      <button type="submit">Kirim Peminjaman</button>
+    </form>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+  <script>
+    // === KONFIGURASI SELECT2 GURU ===
+    $('#guru').select2({
+  placeholder: 'Cari nama guru...',
+  ajax: {
+    url: 'guru.php',
+    dataType: 'json',
+    delay: 250,
+    data: function (params) {
+      return { q: params.term };
+    },
+    processResults: function (data) {
+      console.log('Hasil dari PHP:', data); // Tambahan debug
+      return data;
+    },
+    error: function (xhr) {
+      console.error('AJAX Error:', xhr.responseText);
+    }
+  },
+  minimumInputLength: 1
+});
+
+    // Tombol kembali
+    document.getElementById("backBtn").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+
+    // Kirim data form
+    document.getElementById("formPeminjaman").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("✅ Peminjaman berhasil dikirim!");
+    });
+  </script>
+</body>
+</html>
